@@ -80,14 +80,15 @@ Baseline (all green):
 ## Your accounts and requests (ROADMAP Part B1)
 | Item | State |
 |---|---|
-| D-U-N-S number | not started |
-| Apple Developer Program (organisation) | not started |
+| D-U-N-S number | done (needed for the organisation enrolment) |
+| Apple Developer Program (organisation) | enrolled (reported 2026-12-14); bundle ids, app record, API key not yet |
 | Entitlement requests: Critical Alerts, Local Push Connectivity; App Review question on workout sessions | not started |
 | Google Play Console (organisation) | not started |
 | Firebase + Google Cloud project, budget alert, `europe-north1` | not started |
 | Regulatory adviser | yours, in progress per you |
 
 ## Open questions
+- Xcode on the Mac is 27.x (iOS 27.2 runtime); ROADMAP B3 and `CLAUDE.md` still say 26.x. Is an iOS 18 / watchOS 11 runtime still offered, for D-20's oldest supported OS? Wording to update once checked.
 - D-17 (ILAE 2025, seizure profiles): built in the PWA as M8 (on `main`) (sign-off `docs/plan/M8-signoff.md`); the native apps take it in N2, N4 and N8.
 - Translation review: the M8 messages (`classify.`, `prof.`, `field.ilae2025`, `field.profile`; 8 languages), `home.hidden`, `help.newText`, `after.backAfter` (all drafted by Claude).
 - Version scheme of the first store release (1.0.0 or continuing 7.0.x): settled in N0.
@@ -120,6 +121,8 @@ Your instruction: fix every logical error that harms the app or its data; breaki
 ## Session log
 | Date | Machine | What |
 |---|---|---|
+| 2026-12-15 | Mac | At your request the throwaway hello app (N0 slice 6a) is skipped: `AuraTrack7-Apple` starts as the real project. `AuraTrack7.xcodeproj` (iPhone/iPad app `eu.greymatter.auratrack7`, Watch app `.watchkitapp`, unit and UI test targets, shared scheme), local package `Packages/AuraKit`, `.swift-format`. Swift 6, strict concurrency complete, warnings as errors, iOS 18 / watchOS 11, version 7.0.8. Builds and tests pass on the iPhone 17 simulator (Xcode 27.2), Watch app builds, `swift-format lint --strict` clean. No team set yet, no app icon yet (`docs/brand/logo-mark.png` has an alpha channel; the App Store refuses that). Branch `n0/apple-app-skeleton`, not committed |
+| 2026-12-14 | Mac | Mac set up as the Apple machine (Xcode 27.x, Swift 6.4.2; Node/pnpm and `xcode-select` pending on your side); Apple organisation enrolment reported done; hello app to be created in Xcode |
 | 2026-11-03 | WSL | Discussion of the native apps; roadmap approved and written into `docs/AuraTrack7/` |
 | 2026-11-03 | WSL | `N0.md` drafted; the six-folder move brought forward into N0 Part A, before the accounts |
 | 2026-11-03 | WSL | N0 A1: coverage brought back over 90%, flaky CSV import test fixed, baseline recorded (session crashed once, resumed) |
