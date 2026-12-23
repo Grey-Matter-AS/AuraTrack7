@@ -9,7 +9,7 @@ Update that STATUS file at the end of every working session: tasks, decisions, o
 
 ## What this is
 
-AuraTrack is a privacy-first seizure-tracking app for people with epilepsy and their carers. v7 began as a PWA, rebuilt from scratch from AuraTrack 6.1 (archived as `AuraTrack-v6`, local copy at `/home/user01/Projects/AuraTrack6`; history only, nothing reads it since D-18); its plan is `docs/plan/README.md`. **Since 2026-11-03 the main work is the native apps, named AuraTrack7** (one Apple codebase, one Android codebase, same features, each fully native); their plan is `docs/AuraTrack7/ROADMAP.md`. The PWA stays as the reference implementation and later shrinks to desktop use.
+AuraTrack is a privacy-first seizure-tracking app for people with epilepsy and their carers. v7 began as a PWA, rebuilt from scratch from AuraTrack 6.1 (archived as `AuraTrack-v6`, local copy at `/home/user01/Projects/AuraTrack6`; history only, nothing reads it since D-18); its plan is `docs/plan/README.md`. **Since 2026-11-03 the main work is the native apps, named AuraTrack7** (one Apple codebase, one Android codebase, same features, each fully native); their plan is `docs/AuraTrack7/ROADMAP.md`. **Since 2026-12-24 it is iOS first (D-21):** Android is deferred until after the iOS release; the iOS acceptance list is `docs/AuraTrack7/ios-requirements.md`. The PWA stays as the reference implementation and later shrinks to desktop use.
 
 ## Working rules (binding)
 
@@ -26,7 +26,7 @@ AuraTrack is a privacy-first seizure-tracking app for people with epilepsy and t
   - PWA: only `AuraTrack7-Shared/packages/ui` components.
   - Native: only the platform's own components (SwiftUI, Compose) plus the small AuraTrack7 kit (`AuraKit`, `:core:designsystem`) for what the platform lacks. Features are copied from the PWA; its look is not. Follow the platform's design guidelines and the most widely approved coding practices.
   - Nothing may overlap, clip or leave the screen on any device in the matrix; the layout audits enforce this.
-- **Tests:** a feature isn't done until its unit, component (UI) and end-to-end tests pass (see the testing strategy in the overview); native features also on both platforms, with the shared test vectors passing.
+- **Tests:** a feature isn't done until its unit, component (UI) and end-to-end tests pass (see the testing strategy in the overview); native features on Apple (Android in Phase A, D-21), with the shared test vectors passing.
 - **Wording:** careful and neutral, never tone-deaf about seizures. Never "detects", "predicts", "prevents" or "life-saving" in listings.
 - **No third-party scripts, analytics, crash SDKs or ads.** Native apps ship only platform libraries (AndroidX on Android; Firebase Messaging only in the Play build).
 - **No records on any hosted server.** The only hosted part is the push relay: opt-in at household setup, it passes on sealed alerts it cannot read and keeps nothing.
@@ -40,4 +40,4 @@ AuraTrack is a privacy-first seizure-tracking app for people with epilepsy and t
 - Layout (since N0): `AuraTrack7-PWA` (the PWA), `AuraTrack7-Server/hub` and `/tray`, `AuraTrack7-Shared/packages/*` (model, store, sync, i18n, reports, ui; package names unchanged, `@auratrack/*`). `AuraTrack7-Apple`, `AuraTrack7-Android` and `AuraTrack7-Relay` come later. Paths in `docs/plan/` and `docs/decisions/` are the old ones (`apps/web`, `apps/server`, `apps/tray`, `packages/*`).
 - pnpm (`~/.local/bin`, through corepack), Node 24, TypeScript strict.
 - Scripts at the root: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm lint`, `pnpm typecheck`.
-- Native: Xcode 26.x and Swift 6 on the Mac; Kotlin 2, Gradle and the Android SDK on WSL, Android Studio on Windows (details in `docs/AuraTrack7/ROADMAP.md` Part B).
+- Native: Xcode 27.x and Swift 6 on the Mac; Kotlin 2, Gradle and the Android SDK on WSL, Android Studio on Windows (details in `docs/AuraTrack7/ROADMAP.md` Part B).

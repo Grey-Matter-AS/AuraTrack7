@@ -2,6 +2,8 @@
 
 **Decided:** 2026-11-06, by you (the review of the native plan). Extends D-2 ("newer features switch on with availability checks").
 
+**Note (D-22, 2026-12-24):** on Apple the oldest supported OS is now iOS 26.
+
 ## Decision
 1. **Every extra (X-ID) states four things** in `extras.md`: the minimum OS, the hardware, the permission or entitlement, and **what the user sees otherwise**. An extra without a written fallback is not built.
 2. **Safety never depends on an extra.** The 5-minute alert, the warning and the 12-minute stop work on the minimum OS with no entitlement and no special permission granted; extras only make them louder or easier to reach. When a permission that the alert relies on is missing (notifications, exact alarms, full-screen alerts on Android 14 and later), the app says so plainly in Set-up and on the recording settings screen, with a way to fix it.

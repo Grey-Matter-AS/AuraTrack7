@@ -8,21 +8,21 @@ What each platform adds beyond parity. Every extra must pass the privacy rules i
 
 Columns: **ID · extra · N · needs · otherwise · privacy note · state**
 
-## iPhone (minimum iOS 18)
+## iPhone (minimum iOS 26)
 | ID | Extra | N | Needs | Otherwise | Privacy note | State |
 |---|---|---|---|---|---|---|
-| X-101 | Live Activity and Dynamic Island (timer, phase) | N7 | iOS 16.1+; Dynamic Island: iPhone 14 Pro or later; the user can switch Live Activities off | Live Activity on the Lock Screen only; with Live Activities off, the scheduled notifications still fire | No name unless `lockedShowName` | not started |
-| X-102 | Control Center control "Start recording" | N7 | iOS 18; the user adds it | Lock Screen widget, Siri, the app | Starts the locked-start dropbox | not started |
-| X-103 | Lock Screen widget and Lock Screen control | N7 | Widget iOS 16+; replacing the bottom Lock Screen buttons with a control: iOS 18 | Control Center | Neutral text | not started |
+| X-101 | Live Activity and Dynamic Island (timer, phase) | N7 | Dynamic Island: iPhone 14 Pro or later (every iPhone 15); the user can switch Live Activities off | Live Activity on the Lock Screen only; with Live Activities off, the scheduled notifications still fire | No name unless `lockedShowName` | not started |
+| X-102 | Control Center control "Start recording" | N7 | The user adds it | Lock Screen widget, Siri, the app | Starts the locked-start dropbox | not started |
+| X-103 | Lock Screen widget and Lock Screen control | N7 | The user adds it | Control Center | Neutral text | not started |
 | X-104 | Action Button | N7 | iPhone 15 Pro, 16 or later (hardware) | Control Center, Lock Screen control, Back Tap through Shortcuts | | not started |
-| X-105 | Siri and Shortcuts (App Intents: start recording only) | N7 | iOS 16+ | The app | No content donated | not started |
+| X-105 | Siri and Shortcuts (App Intents: start recording only) | N7 | Nothing extra | The app | No content donated | not started |
 | X-106 | Critical Alerts | N6, N17 | Apple's entitlement (may be refused) and the user's permission ⚠ | Time-sensitive notifications plus the full-screen alert in the app; X-109 on iOS 26 | | not started |
-| X-107 | Home Screen widgets (last seizure, today's doses) | N10, N11 | iOS 17+ for buttons in widgets | Read-only widget | Neutral text; shown only when unlocked if set | not started |
+| X-107 | Home Screen widgets (last seizure, today's doses) | N10, N11 | The user adds it | Read-only widget | Neutral text; shown only when unlocked if set | not started |
 | X-108 | Alerts through Focus | N17 | Time-sensitive notifications (on by default; the user can turn them off per Focus) | Critical Alerts if granted; otherwise the alert waits for Focus to end ⚠ (stated at setup) | | not started |
-| X-109 | AlarmKit alarms for the alert, warning and 12-minute stop (new, D-20) | N6, N17 | iOS 26; the user's permission | iOS 18–25: time-sensitive or Critical (X-106) | Neutral text | not started |
+| X-109 | AlarmKit alarms for the alert, warning and 12-minute stop (new, D-20) | N6, N17 | The user's permission | Time-sensitive or Critical (X-106) | Neutral text | not started |
 | X-110 | Rolling notification schedule | N6, N11 | iOS keeps at most 64 pending local notifications per app ⚠ (alerts, dose reminders for every patient, wellbeing, backup) | Schedule the nearest ones first; refill on opening the app and in background refresh; recording alerts always come first | | not started |
 
-## iPad (minimum iPadOS 18)
+## iPad (minimum iPadOS 26)
 | ID | Extra | N | Needs | Otherwise | Privacy note | State |
 |---|---|---|---|---|---|---|
 | X-201 | Split view everywhere it helps | N10, N19 | Regular width | One column, like the iPhone | | not started |
@@ -31,11 +31,11 @@ Columns: **ID · extra · N · needs · otherwise · privacy note · state**
 | X-204 | Apple Pencil on the body map | N8, N19 | An Apple Pencil | Finger | | not started |
 | X-205 | Drag and drop of reports | N19 | | Share sheet | Only when the user drags | not started |
 
-## Apple Watch (minimum watchOS 11)
+## Apple Watch (minimum watchOS 26)
 | ID | Extra | N | Needs | Otherwise | Privacy note | State |
 |---|---|---|---|---|---|---|
-| X-301 | Recording on the wrist (Start, phases, Stop, haptics) | N9 | watchOS 11 (Series 6 or later) | The phone | | not started |
-| X-302 | Complications and Smart Stack | N9 | watchOS 10+ for the Smart Stack | Open the app | Neutral text | not started |
+| X-301 | Recording on the wrist (Start, phases, Stop, haptics) | N9 | watchOS 26 (Series 6 or later) | The phone | | not started |
+| X-302 | Complications and Smart Stack | N9 | The user adds it | Open the app | Neutral text | not started |
 | X-303 | Double Tap | N9 | Series 9, Ultra 2 or later (hardware) | Tap the screen | | not started |
 | X-304 | Action Button (Ultra) | N9 | Apple Watch Ultra; it starts workouts or intents, so it depends on the App Review answer (B1.3) ⚠ | Complication, the app | | not started |
 | X-305 | Standalone recording on a cellular watch | N9 | A cellular watch with a plan, or a known Wi-Fi | Without a connection the recording is saved on the watch and synced later; its alerts to others wait (stated in the watch app) ⚠ | | not started |

@@ -1,6 +1,6 @@
 # AuraTrack7 parity list
 
-Every feature of the PWA (IDs from `docs/plan/feature-checklist.md`) with the native milestone that rebuilds it and how each platform does it. **This is the acceptance list:** a feature is done when its tests pass on Apple **and** Android and the shared vectors pass. "Dropped" means the platform makes it unnecessary (reason given).
+Every feature of the PWA (IDs from `docs/plan/feature-checklist.md`) with the native milestone that rebuilds it and how each platform does it. **This is the acceptance list:** a feature is done when its tests pass on Apple and the shared vectors pass. Android is deferred (D-21): its column is the plan for Phase A. "Dropped" means the platform makes it unnecessary (reason given).
 
 **Updated 2026-11-06** to the PWA as it is after M8 (all of `docs/plan/STATUS.md` up to that day), D-18 (no compatibility before 7.0.8; records from newer versions kept and counted) and D-19 (cluster rule). When the PWA changes, this list changes in the same session.
 

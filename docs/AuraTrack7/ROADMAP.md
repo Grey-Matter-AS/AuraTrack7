@@ -1,4 +1,4 @@
-# AuraTrack7 roadmap (iOS, iPadOS, watchOS, Android, tablets, Wear OS)
+# AuraTrack7 roadmap (iOS first: iPhone, iPad, Apple Watch; Android later)
 
 **Name (decided 2026-11-03):** the native apps are called **AuraTrack7** on every platform (home-screen name, store listings, watch app). All roadmap files live in one folder, `docs/AuraTrack7/`, isolated from the PWA's `docs/plan/`.
 
@@ -6,6 +6,14 @@
 AuraTrack v7 is a working, tested PWA (M0–M7 built). Families told us they want **native apps**: iPhone and iPad with an Apple Watch app, and an Android phone and tablet app with Wear OS. Over a long discussion (2026-11-03) we agreed the apps are **fully native**, **open source**, **free forever with no ads**, **as secure as possible**, with **core feature parity** plus each platform's own strengths. The PWA is paused now and later shrinks to desktop use (possibly a clinician or household admin view).
 
 This is the **permanent roadmap**: the base document every coding session (on WSL and on the Mac) works from, so multi-session work never loses track. Approved by you on 2026-11-03. No milestone starts until you approve its own `N<n>.md` (same rule as the PWA milestones). Current state: `STATUS.md` in this folder.
+
+## Current direction: iOS first (decided 2026-12-24, D-21)
+**All native work now goes into the iOS app** (iPhone, iPad, Apple Watch) until its first App Store release (N24).
+- **Android, Wear OS, F-Droid and Google accounts are deferred**, not cancelled. Their settled design stays in this file and is picked up in Phase A, after the iOS release.
+- **Where a milestone below says "both platforms", "Apple and Android" or "Kotlin", only the Apple part applies for now.** Android text is not part of any "Done when" until Phase A.
+- **The specification and test vectors (N2) stay.** They check the Swift code against the PWA today, and are what lets Android catch up later without guessing.
+- **The acceptance list for iOS** is `ios-requirements.md` (its decisions are answered, D-22 and D-23; the full list is still for your review).
+- **One machine is enough:** the Mac does the Swift work and, with Node 24 and pnpm, the shared TypeScript work too.
 
 ---
 
@@ -15,8 +23,8 @@ This is the **permanent roadmap**: the base document every coding session (on WS
 | | Apple | Android |
 |---|---|---|
 | Devices | iPhone, iPad, Apple Watch | Phone, tablet, foldable, Wear OS watch |
-| Minimum OS | iOS/iPadOS 18, watchOS 11 | Android 12 (API 31); Wear OS 4 (API 33) |
-| Build with | Newest stable Xcode (26.x), Swift 6 language mode, strict concurrency | Newest stable Android Studio, AGP, Kotlin 2.x (K2), compile/target SDK = latest |
+| Minimum OS | iOS/iPadOS 26, watchOS 26 (D-22) | Android 12 (API 31); Wear OS 4 (API 33) |
+| Build with | Newest stable Xcode (27.x), Swift 6 language mode, strict concurrency | Newest stable Android Studio, AGP, Kotlin 2.x (K2), compile/target SDK = latest |
 | UI | SwiftUI, Observation (`@Observable`), SF Symbols, Human Interface Guidelines | Jetpack Compose, Material 3 (Expressive where stable), Material guidelines, Compose for Wear OS |
 | Architecture | Apple's recommended patterns: feature modules as local Swift packages, value types, `async/await`, actors | Google's official architecture guide: one-way data flow, ViewModel, Hilt, coroutines and Flow, version catalogs |
 | Storage | SwiftData (file protection `.complete`), our per-record AES-GCM sealing on top | Room, DataStore; our per-record AES-GCM sealing on top |
@@ -30,7 +38,7 @@ This is the **permanent roadmap**: the base document every coding session (on WS
 **Promise (binding):** features are copied, the PWA's look is not. Each app uses its platform's standard components, navigation and idioms, and the most widely approved coding practices, so it feels made for that platform.
 
 ## A2. Repository
-One monorepo (`AuraTrack7`). The TypeScript packages are the **reference implementation**; a written **specification plus test vectors** is the contract both native apps must pass byte for byte.
+One monorepo (`AuraTrack7`), **except the Apple app, which moves to its own repository `AuraTrack7-i` with copied shared files (D-23; not done yet).** The TypeScript packages are the **reference implementation**; a written **specification plus test vectors** is the contract both native apps must pass byte for byte.
 **Layout (decided 2026-11-03), made first, in N0 Part A:**
 ```
 AuraTrack7/                    (repository root)
@@ -79,7 +87,7 @@ Root scripts (`pnpm dev`, `build`, `test`, `lint`, `typecheck`) keep working ove
 - **Relay design:** sealed addresses (push token sealed to the relay's key, plus a per-recipient household secret, so only household members can send to a phone); alerts signed by a household member and sealed to the receiving device; constant size; no database, no logs; least-privilege keys; GitHub Actions deploy with OIDC; budget alert; max instances. Hosted on **Google Cloud Run, `europe-north1`**. F-Droid build gets alerts through **UnifiedPush** (ntfy).
 
 ## A6. Watches, health data, detection
-- Apple Watch and Wear OS are built **together with** the phone apps (Wear OS in the Play build only, since the Wearable Data Layer needs Play Services).
+- The Apple Watch app is part of the first iOS release (N9, after the iPhone app's core; D-21). Wear OS comes with Android in Phase A (Play build only, since the Wearable Data Layer needs Play Services).
 - Health data read: heart rate and HRV; sleep; activity, SpO2, breathing rate, wrist temperature; menstrual cycle (opt-in only).
 - Correlations: views plus simple statistics, neutral wording ("shown together"), with the amount of data shown. Subject to your regulatory adviser.
 - **Seizure detection is in the plan:** generalized tonic-clonic seizures, monitoring whenever the wearer chooses. A detection starts a countdown on the wrist; if not cancelled, **a recording starts automatically, counting from the estimated onset** (marked approximate). It's built early, beside the watch apps, **hidden in released apps until you confirm regulatory approval**, and off by default when it does ship.
@@ -92,9 +100,9 @@ Root scripts (`pnpm dev`, `build`, `test`, `lint`, `typecheck`) keep working ove
 
 ## A8. Way of working (binding, carried over)
 - Milestone by milestone; you approve each milestone's `N<n>.md` before it starts; **you commit**.
-- **Parallel platforms:** each feature milestone delivers on Apple **and** Android before it's closed (a platform may lag by one slice inside a milestone, never across milestones).
+- **iOS first (D-21, replaces the parallel-platforms rule D-15):** each milestone closes on Apple alone. Android catches up in Phase A against the same specification, vectors and parity list. Anything decided for iOS that changes shared data or rules goes into the spec, never only into Swift.
 - Medical data integrity first; codes, not English text, in stored data; 9 languages; careful, neutral wording.
-- A feature isn't done until its unit, UI and audit tests pass on both platforms and the shared vectors pass.
+- A feature isn't done until its unit, UI and audit tests pass on Apple and the shared vectors pass.
 - Full device-matrix audits only when you ask (as now); targeted audits otherwise.
 - **The PWA is the reference while it still changes.** Any change to it is carried into `parity.md` (and `docs/plan/feature-checklist.md`) in the same session.
 
@@ -118,8 +126,8 @@ Root scripts (`pnpm dev`, `build`, `test`, `lint`, `typecheck`) keep working ove
    - Local Push Connectivity (`com.apple.developer.networking.networkextension` app-push-provider)
    - HealthKit (standard; capability only)
    - A written question to App Review about workout sessions for seizure monitoring (detection)
-4. **Google Play Console**, organisation account ($25 once) with developer identity verification. Organisation accounts are exempt from the "12 testers for 14 days" rule.
-5. **Firebase project** (Messaging only, Analytics never enabled), linked to a **Google Cloud project** with billing, a **€1 budget alert**, region `europe-north1`.
+4. *(Deferred to Phase A)* **Google Play Console**, organisation account ($25 once) with developer identity verification. Organisation accounts are exempt from the "12 testers for 14 days" rule.
+5. *(Deferred to Phase A)* **Firebase project** (Messaging only, Analytics never enabled), linked to a **Google Cloud project** with billing, a **€1 budget alert**, region `europe-north1`.
 6. **F-Droid**: nothing until the first release (they build from the public repo).
 7. **Trademark registration: not now.** We use the names with ™ and the policy in A7. Registering later at Patentstyret or EUIPO (fee) is your call.
 8. **Regulatory adviser** engaged (your track).
@@ -129,12 +137,12 @@ Root scripts (`pnpm dev`, `build`, `test`, `lint`, `typecheck`) keep working ove
 - **Test devices:** a small iPhone (SE or mini size), a large iPhone, an iPad, an Apple Watch (ideally one with cellular); an Android phone (ideally one older mid-range, Android 12 or 13), an Android tablet, a Wear OS watch (Galaxy Watch or Pixel Watch).
 
 ## B3. Software
-- **Mac:** Xcode 26.x (App Store), Command Line Tools, Git, Node 24 and pnpm (to run the TS reference and vector generator), **Claude Code**, the monorepo cloned. Simulator runtimes: iOS 18 + latest, watchOS 11 + latest.
-- **Windows side:** Android Studio (latest stable) for emulators (phone, tablet, foldable, Wear OS) and device debugging.
-- **WSL:** JDK 21, Android command-line tools and SDK (for Gradle builds and unit tests from Claude Code), the existing Node toolchain.
+- **Mac:** Xcode 27.x (App Store), Command Line Tools, Git, Node 24 and pnpm (to run the TS reference and vector generator), **Claude Code**, the monorepo cloned. Simulator runtimes: iOS 26 + latest, watchOS 26 + latest.
+- *(Deferred to Phase A)* **Windows side:** Android Studio (latest stable) for emulators (phone, tablet, foldable, Wear OS) and device debugging.
+- *(Deferred to Phase A)* **WSL:** JDK 21, Android command-line tools and SDK (for Gradle builds and unit tests from Claude Code), the existing Node toolchain.
 
 ## B4. Preparation decisions to confirm in N0 (small)
-- Bundle and package ids: `eu.greymatter.auratrack7` and its extensions (approved 2026-11-06; no hyphen, as Android ids can't hold one); display name **AuraTrack7**; version scheme (the same version on both platforms for the same feature set; whether the first store release is 1.0 or continues 7.x is settled in N0).
+- Bundle and package ids: `eu.greymatter.auratrack7` and its extensions (approved 2026-11-06; no hyphen, as Android ids can't hold one); display name **AuraTrack7**; version scheme: **7.0.x**, continuing the PWA's numbers (D-22).
 - Who receives security reports (`SECURITY.md` contact address).
 
 ---
@@ -143,12 +151,30 @@ Root scripts (`pnpm dev`, `build`, `test`, `lint`, `typecheck`) keep working ove
 
 Sizes: S (days), M (1–2 weeks), L (2–4 weeks), XL (more). Each milestone gets its own `N<n>.md` with slices, written and approved just before it starts, and a sign-off file at the end mapping every item to its tests.
 
+## The iOS order (D-21)
+Milestone numbers are kept, so references elsewhere stay valid. They are built in this order:
+
+| Order | Milestone | What you have afterwards | State |
+|---|---|---|---|
+| 1 | **N0** (Apple part) | Project building and tested, CI on macOS, accounts, ids, entitlement requests sent | in progress |
+| 2 | **N1** (Apple part) | Licence, security and rules files; threat model v1 | not started |
+| 3 | **N2** and **N3**, side by side | N2: specification and vectors. N3: local packages, design system, layout and accessibility audit (needs no vectors) | not started |
+| 4 | **N4**, **N5** | Rules passing the vectors; encrypted store, app lock, backup format | not started |
+| 5 | **N6**, **N7** | **First usable build:** recording with alerts, lock-screen start | not started |
+| 6 | **N8**, **N10** | Full editor, history and charts | not started |
+| 7 | **N11**, **N12** | Medications, patients, settings, wellbeing, EEG diary, help | not started |
+| 8 | **N13**, **N14**, **N15** | Video, reports, restore from the PWA. **Checkpoint: you use it daily with your own data** | not started |
+| 9 | **N16**, **N17** (Apple parts) | Household sync, hub, alerts through the relay. **Checkpoint: parity with the PWA** | not started |
+| 10 | **N9** (Apple Watch) | Watch app; detection built but hidden | not started |
+| 11 | **N18**, **N19** (iPad), **N20** | Health data, iPad depth, accessibility and language pass | not started |
+| 12 | **N21**–**N24** | Security review, regulatory file, TestFlight beta, **App Store release** | not started |
+
 ## Phase 0: Preparation
 
 ### N0 · The move to six folders, then accounts, machines, decisions (M)
 - **First, Part A: the move to the six folders (A2).** `git mv` everything so history is kept; update paths in `pnpm-workspace.yaml`, tsconfig files, Vitest, Playwright, Stryker, ESLint, the Dockerfile, every CI workflow (incl. `hub-release.yml`, `mutation.yml`), scripts, `vercel.json`, `CLAUDE.md` and the docs. All checks green before and after; the PWA runs on Vercel from the new layout (preview first, then production) and you've committed, before Part B starts.
-- **Then, Part B:** B1–B4 above; I write checklists and verify the toolchains on both machines (a "hello" SwiftUI app and Compose app built and tested locally and in CI). Every permission and entitlement in `extras.md` is checked against Apple's and Google's current documentation, and the ⚠ rows are settled or dropped (D-20).
-- **Done when:** the PWA runs on Vercel from the six folders; both toolchains build an empty app on device; CI runs macOS and Android jobs green; the entitlement requests are sent.
+- **Then, Part B (Apple only for now, D-21):** the Apple items of B1–B4; the Mac toolchain verified (Node 24 and pnpm included, so the TypeScript reference runs there); the AuraTrack7 project (the real one, not a throwaway hello app) on a real iPhone and Watch; `apple.yml` in CI. Every Apple permission and entitlement in `extras.md` is checked against Apple's current documentation, and its ⚠ rows are settled or dropped (D-20). N0.md slices 3, 4 and 6b and the Android CI job are deferred.
+- **Done when:** the PWA runs on Vercel from the six folders; the app builds and runs on your iPhone and Watch; the macOS CI job is green; the entitlement requests are sent.
 
 ### N1 · Governance and rules (M)
 - Licence exception text in `LICENSE` header and `COPYING-EXCEPTION`; `TRADEMARKS.md`; `CONTRIBUTING.md` (DCO sign-off); `SECURITY.md`; `CODE_OF_CONDUCT.md`.
@@ -157,7 +183,7 @@ Sizes: S (days), M (1–2 weeks), L (2–4 weeks), XL (more). Each milestone get
 - Skeletons of `AuraTrack7-Apple`, `AuraTrack7-Android`, `AuraTrack7-Relay`, `AuraTrack7-Shared/spec`; CI path filters so each folder runs only when it (or Shared) changes.
 - **Done when:** you've approved the rules text; CI skeleton green.
 
-### N2 · Specification and test vectors (L, WSL)
+### N2 · Specification and test vectors (L, Mac or WSL)
 The contract. Written from the TS reference, generated vectors checked by the TS tests themselves.
 - `AuraTrack7-Shared/spec/data-model.md`: every record type (from `packages/model/src/schemas/`), canonical JSON, ids, HLC, `dataVersion`; the forward-compatibility rule (unknown types and values kept, synced, backed up and counted) and the purge of records without a data version (D-18); only the 7.0.8 shapes.
 - `AuraTrack7-Shared/spec/codes.md` + `AuraTrack7-Shared/spec/vectors/catalogue.json`: the codes catalogue.
@@ -172,7 +198,7 @@ The contract. Written from the TS reference, generated vectors checked by the TS
 - `AuraTrack7-Shared/scripts/i18n-native`: String Catalog and `strings.xml` generation, checked in CI (placeholders, no empty strings, clinical wording kept).
 - **Done when:** every spec section has vectors; the TS reference passes them; you've read the spec summaries.
 
-## Phase 1: Native foundations (both platforms in parallel)
+## Phase 1: Native foundations
 
 ### N3 · Project skeletons and design system (L)
 - **Apple:** Xcode project with targets: iOS/iPadOS app, watchOS app, widget extension (widgets, Live Activities, controls), Notification Service Extension, App Intents, push provider extension (later). Local packages: `AuraModel`, `AuraRules`, `AuraCrypto`, `AuraStore`, `AuraSync`, `AuraKit` (UI), `AuraReports`, `AuraDetect`.
@@ -182,7 +208,7 @@ The contract. Written from the TS reference, generated vectors checked by the TS
   - XCUITest and Compose UI tests that open every screen across the matrix and check element frames (no overlap, nothing off screen, nothing clipped), plus `performAccessibilityAudit` (iOS) and the Accessibility Test Framework (Android): contrast, hit areas (44 pt / 48 dp), text clipping, labels.
   - Matrix: iPhone SE-size, 6.1", 6.9", landscape, iPad mini, 11", 13", Split View; Apple Watch 41/46/49 mm. Android 360 dp phone, 411 dp phone, large phone, foldable inner/outer, 10" tablet, landscape; Wear round small/large.
   - Text: iOS xSmall to AX5; Android font scale 0.85 to 2.0 and display size; dark and light; 9 languages plus a long pseudo-language.
-  - OS: the oldest and the newest supported (iOS 18 and current, with and without Liquid Glass; Android 12 and current, with edge-to-edge) (D-20).
+  - OS: the oldest and the newest supported (iOS 26 and current; Android 12 and current, with edge-to-edge) (D-20).
   - A self-test with deliberately broken screens that the audit must catch (as on the web).
   - Lint rule: screens use platform components and the kit only.
 - **Done when:** a kitchen-sink screen per platform passes the full audit; screenshot baselines exist.
@@ -199,7 +225,7 @@ The contract. Written from the TS reference, generated vectors checked by the TS
 - Unknown record types and values kept and counted (D-18), with vectors.
 - **Done when:** F-1001, F-1002, F-1004, F-1007 pass; crypto, merge, backup and forward-compatibility vectors pass on both; a PWA-made backup restores natively and a native backup restores in the PWA.
 
-## Phase 2: Core parity (both platforms in parallel)
+## Phase 2: Core parity
 
 ### N6 · Recording engine, Home and recording screens (L)
 - Port of the recording reducer; the seizure written at Start; every tap one write; crash recovery (`recover()`), including past-12-minute recordings.
@@ -302,12 +328,25 @@ The contract. Written from the TS reference, generated vectors checked by the TS
 - **Done when:** your adviser signs off.
 
 ### N23 · Beta (M)
-- TestFlight (internal, then external with a few families); Play internal → closed testing; feedback and fixes.
+- TestFlight (internal, then external with a few families); feedback and fixes. (Play testing: Phase A.)
 - **Done when:** a few families have used it for at least two weeks with no data loss.
 
 ### N24 · First store release of AuraTrack7 (S)
 - Store listings in 9 languages (wording: records and times seizures, reminds of the emergency plan, shares within the household; never "detects", "predicts", "prevents", "life-saving"; not a replacement for emergency services); privacy labels ("Data not collected", checked word for word against the stores' rules on end-to-end encrypted data); Play health apps declaration; Apple medical device status; screenshots per device family and language; App Store phased release, Play staged rollout; F-Droid metadata.
-- **Done when:** AuraTrack7 is live on the App Store, Google Play and F-Droid; tagged.
+- **Done when:** AuraTrack7 is live on the App Store; tagged. (Google Play and F-Droid: Phase A.)
+
+## Phase A: Android (deferred; starts after N24, or earlier only if you say so)
+Planned in detail when it starts. It reuses the Android text already in N0–N24 and works from the specification, the vectors and `parity.md`, plus whatever iOS has changed in them.
+
+| Slice | Content |
+|---|---|
+| A0 | Google Play and Firebase accounts, WSL and Android Studio toolchains, the Android project and its CI (N0 slices 3, 4, 6b, 7) |
+| A1 | Foundations: design system, model and rules, secure store and lock (Android parts of N3–N5) |
+| A2 | Core parity: recording to import (Android parts of N6–N15) |
+| A3 | Household, alerts (FCM, UnifiedPush, SMS), Wear OS (N9, N16, N17) |
+| A4 | Tablets and foldables, accessibility, security review, Play and F-Droid release (N19–N24) |
+
+Mixed households with Android phones are served by the PWA until then.
 
 ## Phase 5: After the first release (ordered, each a milestone when its time comes)
 
@@ -332,6 +371,7 @@ The contract. Written from the TS reference, generated vectors checked by the TS
 
 ## PWA track (paused)
 - Stays the reference implementation: its packages must keep passing the vectors; CI stays green.
+- Stays the Android users' app until Phase A.
 - Security fixes only, plus the small "Moving to the app" guide (N15).
 - The open PWA checks (M3/M6/M7 phone checks, translation review, 7.0.6/7.0.7 tags) are listed in `docs/plan/STATUS.md` and done only if you want them.
 - After the first native release: N27 decides its new role.
@@ -366,7 +406,7 @@ The contract. Written from the TS reference, generated vectors checked by the TS
 
 # Part E: Extras (summary; the full list is `extras.md`)
 Each extra states what it needs and what happens without it (D-20; `extras.md`).
-- **iPhone:** X-101 Live Activity and Dynamic Island · X-102 Control Center control · X-103 Lock Screen widget · X-104 Action Button · X-105 Siri and Shortcuts (App Intents) · X-106 Critical Alerts · X-107 Home Screen widgets (last seizure, today's doses; neutral text) · X-108 alerts through Focus · X-109 AlarmKit alarms (iOS 26) · X-110 rolling notification schedule (64-notification limit).
+- **iPhone:** X-101 Live Activity and Dynamic Island · X-102 Control Center control · X-103 Lock Screen widget · X-104 Action Button · X-105 Siri and Shortcuts (App Intents) · X-106 Critical Alerts · X-107 Home Screen widgets (last seizure, today's doses; neutral text) · X-108 alerts through Focus · X-109 AlarmKit alarms · X-110 rolling notification schedule (64-notification limit).
 - **iPad:** X-201 split view everywhere · X-202 multiple windows and Stage Manager · X-203 keyboard shortcuts and menus · X-204 Pencil on the body map · X-205 drag and drop of reports.
 - **Apple Watch:** X-301 recording on the wrist · X-302 complications and Smart Stack · X-303 Double Tap · X-304 Action Button (Ultra) · X-305 cellular standalone · X-306 heart rate during recording · X-307 detection (hidden until approved).
 - **Android:** X-401 Quick Settings tile · X-402 ongoing timer notification and Live Updates · X-403 lock-screen shortcut · X-404 Glance widgets · X-405 automatic SMS · X-406 alarm channel through Do Not Disturb and full-screen alert · X-407 app shortcuts · X-408 timing that survives a closed app (foreground service, exact alarms).
@@ -375,12 +415,12 @@ Each extra states what it needs and what happens without it (D-20; `extras.md`).
 - **Both:** X-701 health data views and statistics · X-702 dose reminders with "Taken" from the notification · X-703 real background alerts.
 
 # Decisions recorded (one note each in `decisions/`)
-D-1 native apps named AuraTrack7, PWA paused · D-2 tools and minimum OS · D-3 monorepo in six folders (PWA, Apple, Android, Server, Relay, Shared) and spec-with-vectors · D-4 privacy rules (A3) · D-5 hosted-server rule wording and the sealed relay (Cloud Run, europe-north1) · D-6 generic hub · D-7 GPL-3.0 + app-store exception + name policy (™, §7(e), registration later) · D-8 Class I self-declared, regulatory track · D-9 Play + F-Droid builds · D-10 v7 backup main import, CSV too, no 6.1 natively · D-11 native ↔ PWA through the hub or file · D-12 watches with the phones; detection early, hidden; auto-start from estimated onset · D-13 health data read-only, views + simple statistics · D-14 GitHub Actions only, signing via API key · D-15 parallel platforms per milestone · D-16 type fills in ILAE answers (replaced) · D-17 ILAE 2025 and seizure profiles · D-18 break with the past (nothing before 7.0.8), keep the future (unknown records kept and counted) · D-19 cluster rule inside one window · D-20 platform-only features state their needs and fallbacks.
+D-1 native apps named AuraTrack7, PWA paused · D-2 tools and minimum OS · D-3 monorepo in six folders (PWA, Apple, Android, Server, Relay, Shared) and spec-with-vectors · D-4 privacy rules (A3) · D-5 hosted-server rule wording and the sealed relay (Cloud Run, europe-north1) · D-6 generic hub · D-7 GPL-3.0 + app-store exception + name policy (™, §7(e), registration later) · D-8 Class I self-declared, regulatory track · D-9 Play + F-Droid builds · D-10 v7 backup main import, CSV too, no 6.1 natively · D-11 native ↔ PWA through the hub or file · D-12 watches with the phones; detection early, hidden; auto-start from estimated onset · D-13 health data read-only, views + simple statistics · D-14 GitHub Actions only, signing via API key · D-15 parallel platforms per milestone · D-16 type fills in ILAE answers (replaced) · D-17 ILAE 2025 and seizure profiles · D-18 break with the past (nothing before 7.0.8), keep the future (unknown records kept and counted) · D-19 cluster rule inside one window · D-20 platform-only features state their needs and fallbacks · D-21 iOS first, Android deferred (replaces D-15) · D-22 first iOS release: household and Watch in, minimum OS 26, version 7.0.x, fallbacks accepted · D-23 Apple app in its own repository with copied shared files.
 
 # How sessions carry on (multi-session, two machines)
 - Every native session starts by reading `docs/AuraTrack7/STATUS.md`, then the current `N<n>.md`.
-- STATUS.md says per slice: **Apple / Android / shared**, done or not, and **which machine** the next step needs. The Mac session does `AuraTrack7-Apple`; the WSL session does everything else. Each session starts with `git pull` and ends by updating STATUS.md; you commit and push so the other machine sees it.
-- Sign-off file per milestone (`N<n>-signoff.md`) maps each item to its tests on both platforms.
+- STATUS.md says per slice what is done and **which machine** the next step needs. While iOS is first (D-21), the Mac session does the Apple and the shared work; WSL is optional. Each session starts with `git pull` and ends by updating STATUS.md; you commit and push so the other machine sees it.
+- Sign-off file per milestone (`N<n>-signoff.md`) maps each item to its tests (Apple now; Android in Phase A).
 - The roadmap itself changes only with your approval; changes are logged at the bottom of `ROADMAP.md` with the date.
 
 # Changes to this roadmap
@@ -395,3 +435,5 @@ The roadmap changes only with your approval. Each change is logged here with its
 | 2026-11-06 | D-18 extended at your request: everything superseded removed in the PWA and the plan (ILAE 2017, the plain-language type, `recoveryMinutes`, the 6.1 importer, legacy optional fields, unused messages); catalogue version 2 edited by hand; medicine forms as codes; bundle id `eu.greymatter.auratrack7` approved |
 | 2026-11-06 | Review against the PWA, at your request: A4 and new A9 (D-18 no compatibility before 7.0.8 and forward compatibility; D-19 cluster rule; D-20 platform needs and fallbacks); N2, N3, N5, N6, N8, N10, N11 updated to the PWA after M8 (four phases, seizure length, one-timeline editor, profiles up to 12, seconds, per-time units, History chart); missing F-IDs added to the done-when lists (F-103, F-214, F-584, F-803, F-804, F-1001, F-1002, F-1004, F-1007, F-1204); F-110 in N12; bundle id `eu.greymatter.auratrack7`; new extras X-109, X-110, X-408 |
 | 2026-12-15 | N0 slice 6a (throwaway Apple hello app) dropped at your request: `AuraTrack7-Apple` starts as the real project with the N3 structure growing from it |
+| 2026-12-24 | **iOS first (D-21), at your request:** Android, Wear OS, F-Droid and the Google accounts deferred to a new Phase A after N24; milestones close on Apple alone (replaces D-15); new build order (N9 Watch after N16–N17; N2 and N3 side by side); N0, N23, N24 done-when lines are Apple-only; `ios-requirements.md` named as the iOS acceptance list (draft); Xcode 27.x |
+| 2026-12-24 | D-22, at your answers: minimum iOS/iPadOS/watchOS 26 (was 18/11); version 7.0.x; household sync and Watch in the first release; alert fallbacks accepted. D-23: Apple app to move to `AuraTrack7-i` with copied shared files |
